@@ -102,7 +102,7 @@
         <button id="btnToggleOrder">🔀 Mischen</button>
         <button id="btnSwitchDeck">📂 Extrastapel</button>
         <button id="btnStack">➕ Stapeln</button>
-        <button id="btnCopy">📋 Kopieren</button>
+        <button id="btnPrev">⬅️ Zurück</button>
         <button id="btnWani">🦀 Wani</button>
     </div>
     
@@ -460,20 +460,14 @@
             }
         });
 
-        // Kopieren
-        document.getElementById('btnCopy').addEventListener('click', function() {
+        // Zurück (eine Karte zurückspringen)
+        document.getElementById('btnPrev').addEventListener('click', function() {
             if (currentDeck.length === 0) return;
-            const textToCopy = currentDeck[currentIndex].a;
-            navigator.clipboard.writeText(textToCopy).then(() => {
-                const btn = document.getElementById('btnCopy');
-                const originalText = btn.innerText;
-                btn.innerText = "✅ Kopiert!";
-                btn.style.backgroundColor = "#10b981";
-                setTimeout(() => {
-                    btn.innerText = originalText;
-                    btn.style.backgroundColor = "";
-                }, 1000);
-            });
+            currentIndex--;
+            if (currentIndex < 0) {
+                currentIndex = currentDeck.length - 1;
+            }
+            updateCard();
         });
 
         // Wani
